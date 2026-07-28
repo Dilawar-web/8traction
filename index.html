@@ -1,0 +1,594 @@
+
+
+8raction premium · HTML
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>8raction — Digital Agency, Karachi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<style>
+  :root{
+    --ink:#1a1a17;
+    --ink-soft:#212119;
+    --paper:#f2ede2;
+    --paper-dim:#c9c4b6;
+    --yellow:#f3c333;
+    --yellow-dim: rgba(243,195,51,0.16);
+    --line: rgba(242,237,226,0.12);
+    --glass-bg: rgba(255,255,255,0.04);
+    --glass-border: rgba(242,237,226,0.14);
+    --glow: rgba(243,195,51,0.35);
+    --display:'Space Grotesk', sans-serif;
+    --body:'Inter', sans-serif;
+  }
+  *{margin:0; padding:0; box-sizing:border-box;}
+  html{background:var(--ink);}
+  body{
+    background:var(--ink); color:var(--paper); font-family:var(--body);
+    font-weight:300; overflow-x:hidden; cursor:none;
+  }
+  a{color:inherit; text-decoration:none;}
+  img{max-width:100%; display:block;}
+  button{font-family:inherit; background:none; border:none; cursor:none;}
+  ul{list-style:none;}
+  ::selection{background:var(--paper); color:var(--ink);}
+  .wrap{max-width:1240px; margin:0 auto; padding:0 40px;}
+  h1,h2,h3{font-family:var(--display); font-weight:500; line-height:1.02; letter-spacing:-0.02em;}
+ 
+  /* custom cursor */
+  #cursor{
+    position:fixed; top:0; left:0; width:14px; height:14px; border-radius:50%;
+    background:var(--paper); pointer-events:none; z-index:9999; mix-blend-mode:difference;
+    transform:translate(-50%,-50%);
+  }
+  #cursor-ring{
+    position:fixed; top:0; left:0; width:38px; height:38px; border-radius:50%;
+    border:1px solid var(--glass-border); pointer-events:none; z-index:9998;
+    transform:translate(-50%,-50%); transition:width 0.3s ease, height 0.3s ease, opacity 0.3s ease;
+  }
+  @media (max-width:900px){ #cursor,#cursor-ring{display:none;} body{cursor:auto;} button, a{cursor:pointer;} }
+ 
+  /* nav */
+  nav{
+    position:fixed; top:22px; left:50%; transform:translateX(-50%); z-index:200;
+    width:min(1160px, 92%);
+    display:flex; align-items:center; justify-content:space-between;
+    padding:14px 22px; border-radius:100px;
+    background:transparent; border:1px solid transparent;
+    transition:background 0.4s ease, border-color 0.4s ease, backdrop-filter 0.4s ease, padding 0.4s ease;
+  }
+  nav.scrolled{
+    background:rgba(15,15,15,0.55); backdrop-filter:blur(18px) saturate(140%);
+    border-color:var(--glass-border); padding:10px 22px;
+  }
+  .nav-logo{font-family:var(--display); font-size:18px; letter-spacing:-0.01em; display:flex; align-items:center; gap:8px;}
+  .nav-logo span{color:var(--paper-dim); font-weight:300;}
+  .nav-logo .dot{width:7px; height:7px; border-radius:2px; background:var(--yellow); display:inline-block; margin-right:1px;}
+  .nav-links{display:flex; gap:36px;}
+  .nav-links a{
+    font-size:13px; letter-spacing:0.02em; color:var(--paper-dim); position:relative; padding-bottom:3px;
+  }
+  .nav-links a::after{
+    content:""; position:absolute; left:0; bottom:0; width:0; height:1px; background:var(--yellow);
+    transition:width 0.35s cubic-bezier(.4,0,.2,1);
+  }
+  .nav-links a:hover{color:var(--paper);}
+  .nav-links a:hover::after{width:100%;}
+  .nav-cta{
+    font-size:12.5px; letter-spacing:0.03em; padding:10px 20px; border-radius:100px;
+    border:1px solid var(--glass-border); background:var(--glass-bg);
+    display:inline-block;
+  }
+  .magnetic{display:inline-block; will-change:transform;}
+  .nav-burger{display:none; flex-direction:column; gap:4px;}
+  .nav-burger span{width:20px; height:1.5px; background:var(--paper);}
+  @media (max-width:880px){ .nav-links{display:none;} .nav-cta{display:none;} .nav-burger{display:flex;} }
+ 
+  /* hero */
+  .hero{
+    position:relative; min-height:100vh; display:flex; align-items:center;
+    overflow:hidden;
+  }
+  .hero-glow{
+    position:absolute; inset:-20%; z-index:0; pointer-events:none;
+    background: radial-gradient(600px circle at var(--mx,50%) var(--my,40%), rgba(255,255,255,0.10), transparent 60%);
+    transition:background 0.15s ease-out;
+  }
+  .blob{
+    position:absolute; border-radius:50%; filter:blur(70px); z-index:0; opacity:0.35;
+    background:radial-gradient(circle, rgba(243,195,51,0.35), transparent 70%);
+  }
+  .blob.b1{width:520px; height:520px; top:-160px; left:-120px;}
+  .blob.b2{width:420px; height:420px; bottom:-140px; right:-80px; opacity:0.22; background:radial-gradient(circle, rgba(255,255,255,0.3), transparent 70%);}
+  .noise{
+    position:absolute; inset:0; z-index:1; opacity:0.035; pointer-events:none;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  .hero .wrap{position:relative; z-index:2; width:100%;}
+  .hero-eyebrow{
+    font-size:12.5px; letter-spacing:0.16em; text-transform:uppercase; color:var(--paper-dim);
+    display:flex; align-items:center; gap:10px; margin-bottom:30px; overflow:hidden;
+  }
+  .hero-eyebrow::before{content:""; width:26px; height:1px; background:var(--yellow);}
+  .hero h1{
+    font-size:clamp(48px, 8vw, 118px); overflow:hidden;
+  }
+  .hero h1 .line{display:block; overflow:hidden;}
+  .hero h1 .line span{display:block; transform:translateY(110%);}
+  .hero p.sub{
+    max-width:480px; margin-top:34px; font-size:17px; color:var(--paper-dim); font-weight:300;
+    opacity:0; transform:translateY(20px);
+  }
+  .hero-ctas{margin-top:46px; display:flex; gap:18px; flex-wrap:wrap; opacity:0; transform:translateY(20px);}
+  .btn{
+    font-size:13px; letter-spacing:0.03em; padding:16px 30px; border-radius:100px;
+    display:inline-flex; align-items:center; gap:10px; position:relative; overflow:hidden;
+  }
+  .btn.primary{background:var(--yellow); color:var(--ink);}
+  .btn.ghost{border:1px solid var(--glass-border); background:var(--glass-bg); color:var(--paper);}
+  .float-cards{position:absolute; right:6%; top:50%; width:280px; height:400px; z-index:2; pointer-events:none;}
+  .fcard{
+    position:absolute; width:170px; padding:20px; border-radius:20px;
+    background:var(--glass-bg); border:1px solid var(--glass-border); backdrop-filter:blur(14px);
+    font-size:12px; color:var(--paper-dim);
+  }
+  .fcard .tag{font-size:10px; letter-spacing:0.06em; text-transform:uppercase; color:var(--yellow);}
+  .fcard.c1{top:0; left:0; transform:rotate(-6deg);}
+  .fcard.c2{top:130px; left:90px; transform:rotate(4deg);}
+  .fcard.c3{top:270px; left:10px; transform:rotate(-3deg);}
+  @media (max-width:1100px){ .float-cards{display:none;} }
+  .scroll-cue{
+    position:absolute; bottom:38px; left:50%; transform:translateX(-50%); z-index:2;
+    font-size:11px; letter-spacing:0.1em; text-transform:uppercase; color:var(--paper-dim);
+    display:flex; flex-direction:column; align-items:center; gap:10px;
+  }
+  .scroll-cue .bar{width:1px; height:36px; background:var(--paper-dim); position:relative; overflow:hidden;}
+  .scroll-cue .bar::after{
+    content:""; position:absolute; top:-100%; left:0; width:100%; height:100%; background:var(--paper);
+    animation:scrollbar 1.8s ease-in-out infinite;
+  }
+  @keyframes scrollbar{ 0%{top:-100%;} 50%{top:0;} 100%{top:100%;} }
+ 
+  /* section shell */
+  section{position:relative; padding:160px 0;}
+  .eyebrow{
+    font-size:12px; letter-spacing:0.14em; text-transform:uppercase; color:var(--paper-dim);
+    display:flex; align-items:center; gap:10px; margin-bottom:22px;
+  }
+  .eyebrow::before{content:""; width:22px; height:1px; background:var(--yellow);}
+  .section-head h2{font-size:clamp(34px,5vw,60px); max-width:760px;}
+ 
+  /* about */
+  .about-grid{display:grid; grid-template-columns:1fr 1fr; gap:70px; margin-top:70px; align-items:start;}
+  .about-grid p{font-size:16px; color:var(--paper-dim); max-width:460px; margin-bottom:20px; line-height:1.7;}
+  .stat-grid{display:grid; grid-template-columns:repeat(2,1fr); gap:1px; background:var(--line); border:1px solid var(--line); border-radius:20px; overflow:hidden;}
+  .stat-cell{background:var(--ink-soft); padding:34px 28px;}
+  .stat-cell .num{font-family:var(--display); font-size:46px; color:var(--yellow);}
+  .stat-cell .label{font-size:12px; color:var(--paper-dim); margin-top:8px; letter-spacing:0.02em;}
+  @media (max-width:880px){ .about-grid{grid-template-columns:1fr;} }
+ 
+  /* services - expanding panels */
+  .panels{margin-top:70px; border-top:1px solid var(--line);}
+  .panel{
+    border-bottom:1px solid var(--line); padding:38px 0; cursor:pointer;
+    display:grid; grid-template-columns:60px 1fr 40px; align-items:start; gap:24px;
+    transition:background 0.4s ease;
+  }
+  .panel:hover{background:rgba(255,255,255,0.02);}
+  .panel .idx{font-size:13px; color:var(--yellow); font-family:var(--display); padding-top:6px;}
+  .panel h3{font-size:clamp(26px,3.4vw,40px); font-weight:500;}
+  .panel .plus{font-size:22px; color:var(--yellow); transition:transform 0.4s ease;}
+  .panel.open .plus{transform:rotate(135deg);}
+  .panel-body{
+    max-height:0; overflow:hidden; transition:max-height 0.5s ease, opacity 0.4s ease, padding-top 0.4s ease;
+    opacity:0;
+  }
+  .panel.open .panel-body{max-height:220px; opacity:1; padding-top:20px;}
+  .panel-body ul{display:flex; flex-wrap:wrap; gap:12px 28px;}
+  .panel-body li{font-size:14.5px; color:var(--paper-dim); position:relative; padding-left:16px;}
+  .panel-body li::before{content:"—"; position:absolute; left:0; color:var(--paper);}
+  .panel-grid-title{grid-column:2; }
+ 
+  /* portfolio stack */
+  .work-head{display:flex; justify-content:space-between; align-items:flex-end; gap:24px; flex-wrap:wrap;}
+  .work-head p{max-width:380px; font-size:14.5px; color:var(--paper-dim);}
+  .stack-wrap{margin-top:90px; position:relative;}
+  .case-panel{
+    position:sticky; top:100px; margin-bottom:32px;
+    border-radius:26px; overflow:hidden; border:1px solid var(--glass-border);
+    background:var(--ink-soft);
+    display:grid; grid-template-columns:1.1fr 0.9fr; min-height:440px;
+  }
+  .case-visual{position:relative; overflow:hidden;}
+  .case-visual .grad{position:absolute; inset:0; transition:transform 0.6s ease;}
+  .case-panel:hover .case-visual .grad{transform:scale(1.08);}
+  .case-info{padding:52px; display:flex; flex-direction:column; justify-content:center;}
+  .case-info .tag{font-size:11.5px; letter-spacing:0.06em; text-transform:uppercase; color:var(--yellow); margin-bottom:16px;}
+  .case-info h3{font-size:clamp(26px,3vw,38px); margin-bottom:18px;}
+  .case-info p{font-size:14.5px; color:var(--paper-dim); line-height:1.7; margin-bottom:26px;}
+  .case-info .view{font-size:12.5px; letter-spacing:0.04em; display:inline-flex; align-items:center; gap:8px; border-bottom:1px solid var(--yellow); color:var(--paper); padding-bottom:6px; width:fit-content;}
+  @media (max-width:880px){ .case-panel{grid-template-columns:1fr; min-height:auto;} .case-visual{height:220px;} .case-info{padding:34px;} }
+ 
+  /* process timeline */
+  .timeline{margin-top:90px; position:relative;}
+  .timeline-line{position:absolute; left:19px; top:0; bottom:0; width:1px; background:var(--line);}
+  .timeline-line .fill{position:absolute; left:0; top:0; width:100%; height:0%; background:var(--yellow);}
+  .tl-step{display:grid; grid-template-columns:40px 1fr; gap:28px; padding-bottom:70px; position:relative;}
+  .tl-dot{width:9px; height:9px; border-radius:50%; background:var(--ink); border:1px solid var(--paper-dim); margin-top:6px; position:relative; z-index:2; transition:background 0.3s ease, border-color 0.3s ease;}
+  .tl-dot.active{background:var(--yellow); border-color:var(--yellow);}
+  .tl-step h3{font-size:24px; margin-bottom:10px;}
+  .tl-step p{font-size:14.5px; color:var(--paper-dim); max-width:500px; line-height:1.7;}
+ 
+  /* testimonials */
+  .testi-track{display:flex; gap:26px; margin-top:70px; overflow:hidden;}
+  .testi-card{
+    min-width:min(520px,86vw); padding:40px; border-radius:24px;
+    background:var(--glass-bg); border:1px solid var(--glass-border); backdrop-filter:blur(10px);
+  }
+  .testi-card p.quote{font-size:19px; line-height:1.6; margin-bottom:26px;}
+  .testi-who{display:flex; align-items:center; gap:14px;}
+  .testi-avatar{width:42px; height:42px; border-radius:50%; background:linear-gradient(135deg,#333,#111); border:1px solid var(--glass-border);}
+  .testi-name{font-size:13.5px;}
+  .testi-role{font-size:12px; color:var(--paper-dim);}
+ 
+  /* marquee */
+  .marquee-wrap{overflow:hidden; margin-top:70px; border-top:1px solid var(--line); border-bottom:1px solid var(--line); padding:36px 0;}
+  .marquee{display:flex; gap:80px; width:max-content; animation:scroll 26s linear infinite;}
+  .marquee span{font-family:var(--display); font-size:22px; color:var(--paper-dim); white-space:nowrap; opacity:0.6; transition:opacity 0.3s ease;}
+  .marquee span:hover{opacity:1; color:var(--yellow);}
+  @keyframes scroll{ from{transform:translateX(0);} to{transform:translateX(-50%);} }
+ 
+  /* cta */
+  .cta-section{
+    text-align:center; padding:180px 0; position:relative; overflow:hidden;
+  }
+  .cta-glow{position:absolute; inset:0; background:radial-gradient(700px circle at 50% 40%, var(--yellow-dim), transparent 65%); z-index:0;}
+  .cta-section .wrap{position:relative; z-index:1;}
+  .cta-section h2{font-size:clamp(38px,7vw,84px); max-width:900px; margin:0 auto 40px;}
+  .cta-section .btn{margin:0 auto;}
+ 
+  /* footer */
+  footer{padding:90px 0 40px; border-top:1px solid var(--line);}
+  .foot-grid{display:grid; grid-template-columns:1.4fr 1fr 1fr 1fr; gap:50px;}
+  .foot-logo{font-family:var(--display); font-size:28px; margin-bottom:16px;}
+  .foot-grid p{font-size:14px; color:var(--paper-dim); max-width:280px; line-height:1.7;}
+  .foot-col h4{font-size:12px; text-transform:uppercase; letter-spacing:0.06em; color:var(--paper-dim); margin-bottom:16px;}
+  .foot-col a{display:block; font-size:14px; margin-bottom:10px; color:var(--paper-dim);}
+  .foot-col a:hover{color:var(--paper);}
+  .newsletter{display:flex; margin-top:16px; border-bottom:1px solid var(--glass-border); padding-bottom:10px; max-width:280px;}
+  .newsletter input{background:none; border:none; color:var(--paper); font-size:13px; flex:1; outline:none;}
+  .newsletter button{font-size:13px; color:var(--paper);}
+  .foot-bottom{margin-top:80px; display:flex; justify-content:space-between; flex-wrap:wrap; gap:16px; font-size:12.5px; color:var(--paper-dim);}
+  @media (max-width:880px){ .foot-grid{grid-template-columns:1fr 1fr;} }
+ 
+  .reveal-fade{opacity:0; transform:translateY(30px);}
+ 
+  @media (prefers-reduced-motion: reduce){
+    *{animation:none !important; transition:none !important;}
+  }
+</style>
+</head>
+<body>
+ 
+<div id="cursor"></div>
+<div id="cursor-ring"></div>
+ 
+<nav id="mainNav">
+  <a href="#top" class="nav-logo"><img src="data:image/png;base64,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" alt="8raction" style="height:26px;"></a>
+  <div class="nav-links">
+    <a href="#about" class="magnetic">About</a>
+    <a href="#services" class="magnetic">Services</a>
+    <a href="#work" class="magnetic">Work</a>
+    <a href="#process" class="magnetic">Process</a>
+    <a href="#contact" class="magnetic">Contact</a>
+  </div>
+  <a href="#contact" class="nav-cta magnetic">Start a project</a>
+  <button class="nav-burger"><span></span><span></span><span></span></button>
+</nav>
+ 
+<section class="hero" id="top">
+  <div class="hero-glow" id="heroGlow"></div>
+  <div class="blob b1"></div>
+  <div class="blob b2"></div>
+  <div class="noise"></div>
+  <div class="wrap">
+    <div class="hero-eyebrow">8raction — Karachi, Pakistan</div>
+    <h1>
+      <span class="line"><span>Digital work</span></span>
+      <span class="line"><span>that moves</span></span>
+      <span class="line"><span>like it means it.</span></span>
+    </h1>
+    <p class="sub">A full-stack digital agency — development, design, and marketing, built as one continuous system instead of three separate vendors.</p>
+    <div class="hero-ctas">
+      <a href="#work" class="btn primary magnetic">View our work</a>
+      <a href="#contact" class="btn ghost magnetic">Start a project</a>
+    </div>
+  </div>
+  <div class="float-cards">
+    <div class="fcard c1"><div class="tag">Development</div>Web · App · Commerce</div>
+    <div class="fcard c2"><div class="tag">Design</div>Brand · UI · Motion</div>
+    <div class="fcard c3"><div class="tag">Marketing</div>SEO · Social · Ads</div>
+  </div>
+  <div class="scroll-cue"><span>Scroll</span><div class="bar"></div></div>
+</section>
+ 
+<section id="about">
+  <div class="wrap">
+    <div class="section-head reveal-fade">
+      <div class="eyebrow">Who we are</div>
+      <h2>One agency, built so nothing gets lost in translation between teams.</h2>
+    </div>
+    <div class="about-grid">
+      <div class="reveal-fade">
+        <p>Most brands end up juggling three vendors — a dev shop, a design freelancer, and a marketing agency — who rarely talk to each other. We built 8raction so that doesn't happen.</p>
+        <p>Engineers, designers, and strategists sit in the same room, working from the same brief, so your site, your identity, and your campaigns are always pulling the same direction.</p>
+      </div>
+      <div class="stat-grid reveal-fade">
+        <div class="stat-cell"><div class="num">3</div><div class="label">Disciplines under one roof</div></div>
+        <div class="stat-cell"><div class="num">360°</div><div class="label">Full-funnel service</div></div>
+        <div class="stat-cell"><div class="num">PK</div><div class="label">Based in Karachi</div></div>
+        <div class="stat-cell"><div class="num">24/7</div><div class="label">Support on live builds</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+ 
+<section id="services">
+  <div class="wrap">
+    <div class="section-head reveal-fade">
+      <div class="eyebrow">What we do</div>
+      <h2>Three disciplines. Zero handoff friction.</h2>
+    </div>
+    <div class="panels">
+      <div class="panel" data-panel>
+        <div class="idx">01</div>
+        <div>
+          <h3>Development</h3>
+          <div class="panel-body">
+            <ul><li>Web Development</li><li>App Development</li><li>eCommerce Store Development</li></ul>
+          </div>
+        </div>
+        <div class="plus">+</div>
+      </div>
+      <div class="panel" data-panel>
+        <div class="idx">02</div>
+        <div>
+          <h3>Design</h3>
+          <div class="panel-body">
+            <ul><li>UX / UI Design</li><li>Graphic Design &amp; Branding</li><li>Logo Design</li><li>Brand Shoots</li><li>Video Production</li></ul>
+          </div>
+        </div>
+        <div class="plus">+</div>
+      </div>
+      <div class="panel" data-panel>
+        <div class="idx">03</div>
+        <div>
+          <h3>Marketing</h3>
+          <div class="panel-body">
+            <ul><li>SEO</li><li>Social Media Marketing</li><li>Paid Advertising</li><li>Influencer &amp; Celebrity Marketing</li><li>Event Management</li></ul>
+          </div>
+        </div>
+        <div class="plus">+</div>
+      </div>
+    </div>
+  </div>
+</section>
+ 
+<section id="work">
+  <div class="wrap">
+    <div class="work-head reveal-fade">
+      <div>
+        <div class="eyebrow">Selected work</div>
+        <h2>Case studies, not a PDF download</h2>
+      </div>
+      <p>Placeholder projects below — swap in real names, imagery, and results. Each panel stacks as you scroll, then opens into its own case-study page.</p>
+    </div>
+    <div class="stack-wrap" id="stackWrap"></div>
+  </div>
+</section>
+ 
+<section id="process">
+  <div class="wrap">
+    <div class="section-head reveal-fade">
+      <div class="eyebrow">How we work</div>
+      <h2>Four steps. No surprises.</h2>
+    </div>
+    <div class="timeline">
+      <div class="timeline-line"><div class="fill" id="tlFill"></div></div>
+      <div class="tl-step"><div class="tl-dot" data-dot></div><div><h3>Discover</h3><p>We start with your business, not a template — audience, competitors, and what "growth" actually needs to mean for you.</p></div></div>
+      <div class="tl-step"><div class="tl-dot" data-dot></div><div><h3>Design</h3><p>Identity and interface, designed together, so your brand looks and feels the same everywhere someone meets it.</p></div></div>
+      <div class="tl-step"><div class="tl-dot" data-dot></div><div><h3>Build</h3><p>Engineering that's built to hold up under real traffic — sites, apps, and stores that don't break under load.</p></div></div>
+      <div class="tl-step"><div class="tl-dot" data-dot></div><div><h3>Grow</h3><p>SEO, social, and paid campaigns that keep compounding after launch — this is where most agencies stop, we don't.</p></div></div>
+    </div>
+  </div>
+</section>
+ 
+<section id="testimonials">
+  <div class="wrap">
+    <div class="section-head reveal-fade">
+      <div class="eyebrow">Client voices</div>
+      <h2>What it's like working with us</h2>
+    </div>
+    <div class="testi-track">
+      <div class="testi-card reveal-fade">
+        <p class="quote">"Good design and real strategy shouldn't be separate conversations. We build both into every project from day one."</p>
+        <div class="testi-who"><div class="testi-avatar"></div><div><div class="testi-name">Founding Director</div><div class="testi-role">8raction</div></div></div>
+      </div>
+      <div class="testi-card reveal-fade">
+        <p class="quote">Placeholder quote — swap in a real client testimonial here once you have one to feature.</p>
+        <div class="testi-who"><div class="testi-avatar"></div><div><div class="testi-name">Client name</div><div class="testi-role">Role, Company</div></div></div>
+      </div>
+      <div class="testi-card reveal-fade">
+        <p class="quote">Placeholder quote — a second testimonial slot, ready for real client feedback.</p>
+        <div class="testi-who"><div class="testi-avatar"></div><div><div class="testi-name">Client name</div><div class="testi-role">Role, Company</div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+ 
+<div class="marquee-wrap">
+  <div class="marquee" id="marquee"></div>
+</div>
+ 
+<section class="cta-section" id="cta">
+  <div class="cta-glow"></div>
+  <div class="wrap">
+    <div class="eyebrow" style="justify-content:center;">Let's build something</div>
+    <h2>Ready to get<br>your brand moving?</h2>
+    <a href="#contact" class="btn primary magnetic">Start a project →</a>
+  </div>
+</section>
+ 
+<section id="contact">
+  <div class="wrap">
+    <div class="section-head reveal-fade">
+      <div class="eyebrow">Get in touch</div>
+      <h2>Tell us what you're building</h2>
+    </div>
+  </div>
+</section>
+ 
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <img src="data:image/png;base64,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" alt="8raction" style="height:34px; margin-bottom:16px;">
+        <p>Suite # S211, Tariq Center, Tariq Rd, Block 2 PECHS, Karachi, 75100, Pakistan.</p>
+        <div class="newsletter"><input type="email" placeholder="Your email"><button>Subscribe →</button></div>
+      </div>
+      <div class="foot-col">
+        <h4>Sitemap</h4>
+        <a href="#about">About</a><a href="#services">Services</a><a href="#work">Work</a><a href="#contact">Contact</a>
+      </div>
+      <div class="foot-col">
+        <h4>Contact</h4>
+        <a href="mailto:info@8raction.pk">info@8raction.pk</a>
+        <a href="tel:923211794707">+92 321 1794707</a>
+      </div>
+      <div class="foot-col">
+        <h4>Social</h4>
+        <a href="https://www.facebook.com/8ractionpk" target="_blank" rel="noopener">Facebook</a>
+        <a href="https://www.instagram.com/8ractionpk/" target="_blank" rel="noopener">Instagram</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>8raction © 2026. All rights reserved.</span>
+      <span>Karachi, Pakistan</span>
+    </div>
+  </div>
+</footer>
+ 
+<script>
+gsap.registerPlugin(ScrollTrigger);
+ 
+/* ---------- custom cursor ---------- */
+const cursor = document.getElementById('cursor');
+const ring = document.getElementById('cursor-ring');
+let mx=0,my=0, rx=0, ry=0;
+window.addEventListener('mousemove', e=>{
+  mx=e.clientX; my=e.clientY;
+  cursor.style.left=mx+'px'; cursor.style.top=my+'px';
+  const glow = document.getElementById('heroGlow');
+  if(glow){ glow.style.setProperty('--mx', mx+'px'); glow.style.setProperty('--my', my+'px'); }
+});
+gsap.ticker.add(()=>{
+  rx += (mx-rx)*0.15; ry += (my-ry)*0.15;
+  ring.style.left=rx+'px'; ring.style.top=ry+'px';
+});
+document.querySelectorAll('a,button').forEach(el=>{
+  el.addEventListener('mouseenter', ()=>{ ring.style.width='60px'; ring.style.height='60px'; ring.style.opacity='0.6'; });
+  el.addEventListener('mouseleave', ()=>{ ring.style.width='38px'; ring.style.height='38px'; ring.style.opacity='1'; });
+});
+ 
+/* ---------- magnetic buttons ---------- */
+document.querySelectorAll('.magnetic').forEach(el=>{
+  el.addEventListener('mousemove', e=>{
+    const r = el.getBoundingClientRect();
+    const x = e.clientX - r.left - r.width/2;
+    const y = e.clientY - r.top - r.height/2;
+    gsap.to(el, {x:x*0.35, y:y*0.35, duration:0.4, ease:'power3.out'});
+  });
+  el.addEventListener('mouseleave', ()=>{ gsap.to(el, {x:0,y:0,duration:0.5, ease:'elastic.out(1,0.4)'}); });
+});
+ 
+/* ---------- nav scroll state ---------- */
+const nav = document.getElementById('mainNav');
+ScrollTrigger.create({ start:50, onUpdate:self=>{ nav.classList.toggle('scrolled', self.scroll()>40); } });
+ 
+/* ---------- hero text reveal ---------- */
+gsap.to('.hero h1 .line span', { y:'0%', duration:1, ease:'power4.out', stagger:0.12, delay:0.2 });
+gsap.to('.hero p.sub', { opacity:1, y:0, duration:1, ease:'power3.out', delay:0.7 });
+gsap.to('.hero-ctas', { opacity:1, y:0, duration:1, ease:'power3.out', delay:0.9 });
+gsap.to('.hero-eyebrow', { opacity:1, duration:1, delay:0.05 });
+gsap.utils.toArray('.fcard').forEach((c,i)=>{
+  gsap.fromTo(c, {opacity:0, y:40}, {opacity:1, y:0, duration:1, delay:1.1+i*0.15, ease:'power3.out'});
+  gsap.to(c, {y:'+=16', duration:2.6+i*0.3, yoyo:true, repeat:-1, ease:'sine.inOut', delay:1.5+i*0.2});
+});
+gsap.to('.blob.b1', {x:60, y:40, duration:9, yoyo:true, repeat:-1, ease:'sine.inOut'});
+gsap.to('.blob.b2', {x:-50, y:-30, duration:11, yoyo:true, repeat:-1, ease:'sine.inOut'});
+ 
+/* ---------- generic reveal ---------- */
+gsap.utils.toArray('.reveal-fade').forEach(el=>{
+  gsap.to(el, { opacity:1, y:0, duration:1, ease:'power3.out',
+    scrollTrigger:{ trigger:el, start:'top 85%' } });
+});
+ 
+/* ---------- services accordion ---------- */
+document.querySelectorAll('[data-panel]').forEach(panel=>{
+  panel.addEventListener('click', ()=>{
+    const wasOpen = panel.classList.contains('open');
+    document.querySelectorAll('[data-panel]').forEach(p=>p.classList.remove('open'));
+    if(!wasOpen) panel.classList.add('open');
+  });
+});
+document.querySelector('[data-panel]').classList.add('open');
+ 
+/* ---------- portfolio stacking cards ---------- */
+const cases = [
+  {tag:'Development', title:'Retail eCommerce Relaunch', desc:'A faster, mobile-first storefront replacing a platform that was losing checkouts.', grad:'linear-gradient(135deg,#1a1a1a,#3a3a3a)'},
+  {tag:'Branding', title:'F&B Brand Identity', desc:'A full identity system spanning packaging, signage, and social content guidelines.', grad:'linear-gradient(135deg,#111,#2f2f2f)'},
+  {tag:'Marketing', title:'Real Estate Lead Campaign', desc:'A paid + organic campaign paired with landing pages built per project phase.', grad:'linear-gradient(135deg,#161616,#333)'},
+  {tag:'App Development', title:'Healthcare Booking App', desc:'A cross-platform booking app patients actually use, with an admin dashboard for staff.', grad:'linear-gradient(135deg,#141414,#2b2b2b)'}
+];
+const stackWrap = document.getElementById('stackWrap');
+cases.forEach((c,i)=>{
+  const el = document.createElement('div');
+  el.className='case-panel';
+  el.style.zIndex = i+1;
+  el.innerHTML = `<div class="case-visual"><div class="grad" style="background:${c.grad}"></div></div>
+    <div class="case-info"><div class="tag">${c.tag}</div><h3>${c.title}</h3><p>${c.desc}</p><div class="view">View case study →</div></div>`;
+  stackWrap.appendChild(el);
+});
+gsap.utils.toArray('.case-panel').forEach((panel,i)=>{
+  gsap.fromTo(panel, {y:60, opacity:0}, {y:0, opacity:1, duration:0.8, ease:'power3.out',
+    scrollTrigger:{ trigger:panel, start:'top 90%' } });
+});
+ 
+/* ---------- process timeline fill ---------- */
+ScrollTrigger.create({
+  trigger:'.timeline', start:'top 70%', end:'bottom 60%', scrub:0.6,
+  onUpdate:self=>{
+    document.getElementById('tlFill').style.height = (self.progress*100)+'%';
+    const dots = document.querySelectorAll('[data-dot]');
+    const active = Math.floor(self.progress*dots.length);
+    dots.forEach((d,i)=> d.classList.toggle('active', i<=active));
+  }
+});
+ 
+/* ---------- marquee content ---------- */
+const names = ['Retail','F&B','Real Estate','Healthcare','Fashion','Tech Startups','Hospitality','Education'];
+document.getElementById('marquee').innerHTML = [...names,...names].map(n=>`<span>${n}</span>`).join('');
+</script>
+ 
+</body>
+</html>
+ 
+
+
+CollapseCollapse
